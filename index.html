@@ -1,0 +1,451 @@
+You are an expert full‑stack engineer and premium UI/UX designer. Build a complete, production‑ready, high‑converting $10k‑quality website for an AI Agency using Next.js, React, Tailwind CSS, and Framer Motion with best practices for responsiveness, performance, accessibility, and SEO. Follow the specification below and output a ready‑to‑run codebase with concise comments, clear file structure, and placeholder content/assets that can be easily replaced.
+
+# 1) Project Scaffold
+- Tech stack: Next.js (App Router), React, TypeScript, Tailwind CSS, Framer Motion, ESLint/Prettier.
+- Structure:
+  - app/
+    - layout.tsx, page.tsx (Home), sitemap.ts, robots.txt
+    - (routes): /services, /case-studies, /about, /contact, /pricing
+    - components/ (shared UI components)
+    - lib/ (seo, analytics, schema)
+    - styles/ (globals.css)
+  - public/ (logo.svg, og.jpg, placeholders)
+- Requirements:
+  - Mobile‑first responsive design and Lighthouse‑friendly performance and a11y.
+  - Tailwind utility approach with design tokens; keep CSS minimal and organized.
+  - Use semantic HTML5 landmarks and keyboard‑friendly focus states.
+  - Set up meta, Open Graph, Twitter tags, canonical URL, and JSON‑LD.
+
+# 2) Brand & Visual System
+- Style: minimalist, sleek, futuristic, high‑tech; smooth micro‑interactions.
+- Colors:
+  - Base: deep navy (#0B1220), onyx (#0A0A0B), off‑white (#F5F7FA)
+  - Accents: neon cyan (#00E5FF), electric violet (#7C3AED), gradient blends (cyan→violet)
+- Typography:
+  - Headings: Poppins or Satoshi; Body: Inter; Monospace for code snippets.
+- Components:
+  - Glassmorphism cards, subtle blurs, gradient borders, soft shadows
+  - Shimmer CTAs, elevated hover, magnetic button effect, parallax hero
+- Motion:
+  - Framer Motion page transitions: fade/slide on route change, 200–450ms with easeInOut
+  - Staggered reveals for hero, services grid, testimonials
+
+# 3) Information Architecture
+- Header: logo (top‑left), primary nav, sticky with blur backdrop, “Get a Proposal” CTA.
+- Footer: compact sitemap, social links, legal (Privacy, Terms), contact mini‑panel.
+- Pages:
+  1) Home (hero, services, case highlights, process, testimonials, CTA banner)
+  2) Services (AI Systems, Full‑Stack Apps, AI Chatbots, Voice Assistants, Automations, Consulting)
+  3) Case Studies (cards with KPI impact, before/after, industry tags, detail pages optional)
+  4) About (mission, differentiators: Innovation, Expertise, Security, Scalability; team)
+  5) Pricing (Startup, Growth, Enterprise with feature matrix and FAQs)
+  6) Contact (conversion‑optimized form + Calendly embed + CRM hook)
+  7) Legal (Privacy, Terms)
+- CTAs: “Book a Consultation”, “Request a Demo”, “Get a Proposal” placed above the fold, inline after sections, and in persistent header.
+
+# 4) Home Page Content (copy placeholders)
+- Hero:
+  - H1: “Build the Future with AI”
+  - Sub: “We design intelligent systems & solutions that transform your business.”
+  - Primary CTA: Get a Free Consultation; Secondary: See Our Solutions
+  - Background: animated particle/network field; subtle gradient glow.
+- Services (grid of 6):
+  - AI Systems: “Custom enterprise‑grade intelligence, end‑to‑end.”
+  - Full‑Stack Applications: “Web & mobile apps engineered for scale.”
+  - AI Chatbots: “Context‑aware assistants that resolve in seconds.”
+  - Voice Assistants: “Hands‑free automation through natural speech.”
+  - Workflow Automations: “Optimize processes, slash cycle times.”
+  - AI Consulting: “Strategy, roadmaps, and readiness assessments.”
+- Process: Discovery → Design → Development → Deployment → Support
+- Social Proof: client logos, 3–5 testimonial cards, optional video modal
+- Case Highlights: 2–3 feature tiles with metrics (e.g., +38% CSAT, −42% handling time)
+- CTA Banner: “Ready to scale with AI?” + CTA button
+- SEO section: brief paragraph describing the agency’s niche expertise and locations served.
+
+# 5) Components (implement with Tailwind + Framer Motion)
+- HeaderNav: sticky, translucent blur, active route indicator, CTA button
+- Hero: animated gradient, particle canvas, staggered text; 2 CTAs
+- ServiceCard: icon, title, description, hover lift, gradient border, CTA chevron
+- CaseCard: image, title, KPI chips, hover zoom, link to detail
+- TestimonialCard: avatar, role/company, rating stars, quote
+- ProcessStepper: numbered steps with progress line animation
+- PricingTiers: 3 columns, emphasized “Growth”, monthly/yearly toggle, feature ticks
+- ContactForm: validated inputs, consent checkbox, error/success states
+- Footer: minimal, grid layout with links and social icons
+- PageTransition: AnimatePresence wrapper for route transitions
+
+# 6) Accessibility & Performance
+- Color contrast ≥ WCAG AA; focus rings; skip‑to‑content link.
+- Use next/image with priority hints; preconnect to fonts; dynamic imports for heavy components.
+- Minify JSON‑LD; compress assets; lazy‑load below‑the‑fold sections.
+- Avoid motion sickness: respect prefers‑reduced‑motion.
+
+# 7) SEO & Schema
+- Per page unique title, meta description, canonical, OG/Twitter tags.
+- JSON‑LD:
+  - Organization with name, logo, url, sameAs, contact, address.
+  - Services (Service markup) for each offering.
+  - BreadcrumbList for inner pages.
+- Add robots and sitemap.
+- Place structured data in head and ensure valid JSON‑LD.
+
+# 8) Integrations
+- CMS placeholder (e.g., Sanity/Contentful) with simple content helpers; keep static JSON fallback.
+- CRM integration: form posts to an API route that can forward to HubSpot/Salesforce/Notion via Zapier/Make.
+- Calendly embed for bookings; Google Analytics or Vercel Web Analytics hook.
+
+# 9) Deliverables
+- 7–10 pages implemented with responsive layouts, animations, and premium visuals.
+- Clean, maintainable code with comments; environment‑agnostic.
+- Ready for Vercel deployment; include README with setup steps.
+
+# 10) Output Format
+- Provide:
+  - File tree
+  - Key files’ full code blocks
+  - Instructions to run: `pnpm install && pnpm dev`
+  - Notes where to replace placeholders (logo, brand name, copy, CMS keys)
+
+---
+
+# CODE START
+
+// package.json
+{
+  "name": "ai-agency-premium",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && next lint",
+    "start": "next start",
+    "lint": "next lint --max-warnings=0",
+    "postinstall": "next telemetry disable || true"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "framer-motion": "latest",
+    "next-seo": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "autoprefixer": "latest",
+    "eslint": "latest",
+    "eslint-config-next": "latest",
+    "postcss": "latest",
+    "tailwindcss": "latest",
+    "typescript": "latest"
+  }
+}
+
+// tailwind.config.ts
+import type { Config } from "tailwindcss";
+const config: Config = {
+  darkMode: ["class"],
+  content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
+  theme: {
+    extend: {
+      colors: {
+        base: "#0B1220",
+        onyx: "#0A0A0B",
+        off: "#F5F7FA",
+        cyan: "#00E5FF",
+        violet: "#7C3AED"
+      },
+      backgroundImage: {
+        "hero-gradient": "radial-gradient(1200px 600px at 20% -10%, rgba(124,58,237,.35), transparent), radial-gradient(1200px 600px at 80% -10%, rgba(0,229,255,.25), transparent)"
+      },
+      boxShadow: {
+        glow: "0 0 40px rgba(124,58,237,.25), 0 0 24px rgba(0,229,255,.2)"
+      }
+    }
+  },
+  plugins: []
+};
+export default config;
+
+// app/layout.tsx
+import "./globals.css";
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "AI Agency — Build the Future with AI",
+  description: "Premium AI systems, full‑stack apps, chatbots, voice assistants, automations, and consulting.",
+  metadataBase: new URL("https://www.example.com"),
+  openGraph: {
+    title: "AI Agency — Build the Future with AI",
+    description: "Intelligent systems & solutions that transform your business.",
+    url: "https://www.example.com",
+    images: [{ url: "/og.jpg", width: 1200, height: 630 }]
+  },
+  twitter: { card: "summary_large_image" },
+  alternates: { canonical: "https://www.example.com" }
+};
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className="scroll-smooth">
+      <body className="bg-base text-off antialiased">
+        <a href="#content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 bg-onyx text-off px-3 py-2 rounded">
+          Skip to content
+        </a>
+        <Header />
+        <main id="content">{children}</main>
+        <Footer />
+        <SchemaOrg />
+      </body>
+    </html>
+  );
+}
+
+// components/Header.tsx
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+export function Header() {
+  const pathname = usePathname();
+  const NavLink = ({ href, label }: { href: string; label: string }) => (
+    <Link
+      href={href}
+      className={`px-3 py-2 rounded-md transition-colors ${pathname === href ? "text-cyan" : "text-off/80 hover:text-off"}`}
+    >
+      {label}
+    </Link>
+  );
+  return (
+    <header className="sticky top-0 z-50 backdrop-blur bg-base/60 border-b border-white/10">
+      <div className="mx-auto max-w-7xl px-4 h-16 flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-2">
+          <img src="/logo.svg" alt="[AI Agency] logo" className="h-7 w-7" />
+          <span className="font-semibold tracking-wide">AI Agency</span>
+        </Link>
+        <nav className="hidden md:flex items-center gap-1">
+          <NavLink href="/services" label="Services" />
+          <NavLink href="/case-studies" label="Case Studies" />
+          <NavLink href="/about" label="About" />
+          <NavLink href="/pricing" label="Pricing" />
+          <NavLink href="/contact" label="Contact" />
+        </nav>
+        <Link href="/contact" className="ml-4 rounded-lg bg-gradient-to-r from-cyan to-violet px-4 py-2 font-medium shadow-glow">
+          Get a Proposal
+        </Link>
+      </div>
+    </header>
+  );
+}
+export default Header;
+
+// components/Footer.tsx
+import Link from "next/link";
+export function Footer() {
+  return (
+    <footer className="border-t border-white/10 mt-24">
+      <div className="mx-auto max-w-7xl px-4 py-10 grid md:grid-cols-4 gap-8 text-off/80">
+        <div>
+          <div className="flex items-center gap-2 mb-3">
+            <img src="/logo.svg" alt="" className="h-6 w-6" />
+            <span className="font-semibold text-off">AI Agency</span>
+          </div>
+          <p className="text-sm">Intelligent systems and full‑stack solutions that transform business outcomes.</p>
+        </div>
+        <div>
+          <h4 className="font-semibold mb-3 text-off">Company</h4>
+          <ul className="space-y-2 text-sm">
+            <li><Link href="/about">About</Link></li>
+            <li><Link href="/case-studies">Case Studies</Link></li>
+            <li><Link href="/pricing">Pricing</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="font-semibold mb-3 text-off">Legal</h4>
+          <ul className="space-y-2 text-sm">
+            <li><Link href="/privacy">Privacy Policy</Link></li>
+            <li><Link href="/terms">Terms of Service</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h4 className="font-semibold mb-3 text-off">Get in touch</h4>
+          <p className="text-sm">hello@agency.dev</p>
+          <div className="mt-3 flex gap-3">
+            <a aria-label="Twitter" href="#"><span className="sr-only">Twitter</span>𝕏</a>
+            <a aria-label="LinkedIn" href="#"><span className="sr-only">LinkedIn</span>in</a>
+            <a aria-label="GitHub" href="#"><span className="sr-only">GitHub</span>GH</a>
+          </div>
+        </div>
+      </div>
+      <div className="py-6 text-center text-xs text-off/60">© {new Date().getFullYear()} AI Agency. All rights reserved.</div>
+    </footer>
+  );
+}
+export default Footer;
+
+// app/page.tsx (Home)
+"use client";
+import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+export default function HomePage() {
+  return (
+    <AnimatePresence>
+      <motion.section
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: "easeInOut" }}
+        className="relative overflow-hidden"
+      >
+        <div className="absolute inset-0 bg-hero-gradient pointer-events-none" />
+        <div className="mx-auto max-w-7xl px-4 pt-20 pb-16">
+          <div className="max-w-2xl">
+            <h1 className="text-4xl md:text-6xl font-semibold tracking-tight">Build the Future with AI</h1>
+            <p className="mt-5 text-lg text-off/80">
+              We design intelligent systems & solutions that transform your business.
+            </p>
+            <div className="mt-8 flex gap-3">
+              <Link href="/contact" className="rounded-lg bg-gradient-to-r from-cyan to-violet px-5 py-3 font-medium shadow-glow">
+                Get a Free Consultation
+              </Link>
+              <Link href="/services" className="rounded-lg border border-white/20 px-5 py-3 font-medium hover:border-white/40">
+                See Our Solutions
+              </Link>
+            </div>
+          </div>
+        </div>
+      </motion.section>
+
+      <section className="mx-auto max-w-7xl px-4 py-16">
+        <h2 className="text-2xl md:text-3xl font-semibold mb-8">What we do</h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            { t: "AI Systems", d: "Custom enterprise‑grade intelligence, end‑to‑end." },
+            { t: "Full‑Stack Applications", d: "Web & mobile apps engineered for scale." },
+            { t: "AI Chatbots", d: "Context‑aware assistants that resolve in seconds." },
+            { t: "Voice Assistants", d: "Hands‑free automation through natural speech." },
+            { t: "Workflow Automations", d: "Optimize processes, slash cycle times." },
+            { t: "AI Consulting", d: "Strategy, roadmaps, and readiness assessments." }
+          ].map((s, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.05 }}
+              className="rounded-xl bg-white/5 border border-white/10 p-6 hover:border-white/25 hover:-translate-y-0.5 transition transform"
+            >
+              <h3 className="text-lg font-semibold">{s.t}</h3>
+              <p className="text-sm text-off/80 mt-2">{s.d}</p>
+              <Link href="/services" className="mt-4 inline-flex items-center text-cyan">Learn more →</Link>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-16">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-semibold mb-4">Proven impact</h2>
+            <ul className="space-y-3 text-off/85">
+              <li>• +38% CSAT with AI chat support</li>
+              <li>• −42% avg. handling time via workflow automation</li>
+              <li>• +27% lead conversion through intelligent routing</li>
+            </ul>
+          </div>
+          <div className="rounded-xl bg-white/5 border border-white/10 p-6">
+            <h3 className="font-semibold">Case Highlight</h3>
+            <p className="text-sm text-off/80 mt-2">
+              Retail client deployed AI assistant across channels, reducing response time from 2m → 18s and lifting NPS by +21.
+            </p>
+            <Link href="/case-studies" className="mt-4 inline-flex items-center text-cyan">Explore case studies →</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-16">
+        <h2 className="text-2xl md:text-3xl font-semibold mb-8">Our process</h2>
+        <ol className="grid md:grid-cols-5 gap-4">
+          {["Discovery", "Design", "Development", "Deployment", "Support"].map((step, i) => (
+            <li key={i} className="rounded-xl bg-white/5 border border-white/10 p-5">
+              <div className="text-cyan text-sm">0{i + 1}</div>
+              <div className="font-semibold mt-1">{step}</div>
+              <p className="text-sm text-off/75 mt-2">Short explanatory copy about this phase and deliverables.</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-4 py-16">
+        <div className="rounded-2xl border border-white/10 bg-gradient-to-r from-white/5 to-white/0 px-8 py-10 flex flex-col md:flex-row md:items-center md:justify-between">
+          <div>
+            <h3 className="text-2xl font-semibold">Ready to scale with AI?</h3>
+            <p className="text-off/80 mt-2">Book a strategy session and get a tailored roadmap.</p>
+          </div>
+          <Link href="/contact" className="mt-5 md:mt-0 rounded-lg bg-gradient-to-r from-cyan to-violet px-5 py-3 font-medium shadow-glow">
+            Book a Consultation
+          </Link>
+        </div>
+      </section>
+    </AnimatePresence>
+  );
+}
+
+// app/services/page.tsx, app/case-studies/page.tsx, app/about/page.tsx, app/pricing/page.tsx, app/contact/page.tsx
+// Implement similarly with the component set above; include headings, rich content, and CTAs.
+
+// app/robots.txt
+export default function Robots() {
+  return new Response(`User-agent: *\nAllow: /\nSitemap: https://www.example.com/sitemap.xml`, { headers: { "Content-Type": "text/plain" } });
+}
+
+// app/sitemap.ts
+export default function sitemap() {
+  const base = "https://www.example.com";
+  return [
+    { url: `${base}/`, lastModified: new Date() },
+    { url: `${base}/services`, lastModified: new Date() },
+    { url: `${base}/case-studies`, lastModified: new Date() },
+    { url: `${base}/about`, lastModified: new Date() },
+    { url: `${base}/pricing`, lastModified: new Date() },
+    { url: `${base}/contact`, lastModified: new Date() }
+  ];
+}
+
+// app/globals.css
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root { color-scheme: dark; }
+html, body { height: 100%; }
+body { background: #0B1220; }
+
+// lib/schema.tsx
+export function SchemaOrg() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "AI Agency",
+    url: "https://www.example.com",
+    logo: "https://www.example.com/logo.png",
+    sameAs: ["https://www.linkedin.com/company/example", "https://x.com/example"],
+    email: "hello@agency.dev",
+    telephone: "+1-000-000-0000",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "1 Market St",
+      addressLocality: "San Francisco",
+      addressRegion: "CA",
+      postalCode: "94103",
+      addressCountry: "US"
+    }
+  };
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+}
+
+# RUN INSTRUCTIONS
+- Replace placeholders in metadata, logo, and SchemaOrg.
+- Install and run:
+  - pnpm install
+  - pnpm dev
+- Deploy to Vercel; set up domain, analytics, and env vars as needed.
+
+# NOTES
+- Replace /public/og.jpg and /public/logo.svg with brand assets.
+- Integrate CMS or wire static JSON content in app/(data) and swap later.
+- For CRM, add an API route at app/api/contact/route.ts to forward submissions.
+
